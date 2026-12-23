@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>双人影院</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="logo">🎬 双人影院</div><span id="connection" class="pill">正在连接…</span></header>
+<main>
+  <section class="card intro">
+    <h1>和喜欢的人一起看电影</h1>
+    <p>创建房间后，把房间链接发给对方。无需安装 App、自签或 Root。</p>
+    <div class="row">
+      <button id="createRoom" class="primary">创建私人房间</button>
+      <button id="copyInvite" class="secondary" disabled>复制邀请链接</button>
+    </div>
+    <div class="roomline">房间号：<strong id="roomCode">尚未加入房间</strong> <span id="members">0 / 2 人</span></div>
+  </section>
+
+  <section class="card">
+    <h2>电影播放</h2>
+    <label for="movieUrl">电影网页地址</label>
+    <div class="urlrow">
+      <input id="movieUrl" type="url" value="http://www.shishuo168.com/bofang/113929-1-1.html" placeholder="粘贴电影网页地址">
+      <button id="loadMovie" class="primary">打开</button>
+    </div>
+    <div class="notice">
+      重要：你提供的是第三方网站。若网站禁止 iframe 嵌入，下面可能无法显示。即使显示，浏览器也不允许本网站跨域控制对方网站内部的播放器，因此网页嵌入模式不能保证同步暂停/拖动。
+    </div>
+    <div id="embedWrap" class="embed">
+      <iframe id="movieFrame" title="电影网页" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="no-referrer"></iframe>
+      <div id="embedHint" class="embedhint">加入房间后，点击“打开”加载电影网页。若这里空白或报错，通常是电影网站禁止嵌入。</div>
+    </div>
+    <details>
+      <summary>同步控制测试区（适用于可直接播放的视频文件）</summary>
+      <p class="small">如果你有合法的视频直链（例如 .mp4 / .webm），粘贴到这里。此播放器支持双方同步播放、暂停和拖动进度。</p>
+      <input id="videoUrl" type="url" placeholder="视频文件直链（MP4 / WebM）">
+      <button id="loadVideo" class="secondary">加载直链视频</button>
+      <video id="video" controls playsinline></video>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>语音聊天</h2>
+    <p class="small">进入房间后，点击开始语音，并允许浏览器使用麦克风。请使用耳机减少回声。</p>
+    <div class="row">
+      <button id="voiceOn" class="primary" disabled>开启语音</button>
+      <button id="voiceOff" class="secondary" disabled>关闭语音</button>
+    </div>
+    <div id="voiceStatus" class="small">尚未开启</div>
+    <audio id="remoteAudio" autoplay playsinline></audio>
+  </section>
+  <p class="foot">私人房间链接仅用于邀请。请勿在公开场合分享。请确保你有权访问和分享所播放的内容。</p>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
